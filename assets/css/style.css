@@ -1,0 +1,192 @@
+/* =====================================================================
+   YUNA MATSUBARA — Portfolio
+   Base layer (ported from the design) + rich animation layer
+   ===================================================================== */
+
+/* ---------- BASE (from original design) ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0b060d;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#ff4d8d;color:#0b060d}
+#yuna-site::-webkit-scrollbar{width:0}
+@keyframes ykb{from{transform:scale(1.001)}to{transform:scale(1.09)}}
+@keyframes ybob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes ylinegrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#nav a[data-nav]{transition:color .4s ease}
+#nav a[data-nav] .nl-bar{transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s ease;transform-origin:left center}
+#nav a[data-nav][data-active="true"]{color:#fff}
+#nav a[data-nav][data-active="true"] .nl-num{color:#ff4d8d}
+#nav a[data-nav][data-active="true"] .nl-bar{transform:scaleX(1);opacity:1}
+
+/* ---------- LAYERING ---------- */
+/* sections go transparent so the animated ambient shows through behind content */
+#yuna-site{background:transparent!important}
+#hero,.sec{background:transparent!important}
+#main{position:relative;z-index:2}
+#nav{z-index:40}
+
+/* ---------- SCROLL PROGRESS BAR ---------- */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;
+  background:linear-gradient(90deg,#ff4d8d,#e9bcd2,#cf6f9c,#ff4d8d);background-size:300% 100%;
+  box-shadow:0 0 14px rgba(255,77,141,.75);animation:hueShift 6s linear infinite}
+
+/* ---------- AMBIENT BACKGROUND (drifting blobs + cursor glow) ---------- */
+.ambient{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.blob-1{width:48vw;height:48vw;left:-12vw;top:-8vw;background:radial-gradient(circle at 35% 35%,#ff4d8d,transparent 70%);animation:floatA 19s ease-in-out infinite}
+.blob-2{width:42vw;height:42vw;right:-14vw;top:34vh;background:radial-gradient(circle at 50% 50%,#8a1f63,transparent 70%);animation:floatB 25s ease-in-out infinite}
+.blob-3{width:38vw;height:38vw;left:24vw;bottom:-16vw;background:radial-gradient(circle at 50% 50%,#4a1548,transparent 70%);animation:floatC 31s ease-in-out infinite}
+.grain{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,transparent 40%,rgba(11,6,13,.55) 100%)}
+#cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+  pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(circle,rgba(255,77,141,.22),transparent 60%);will-change:transform}
+
+/* ---------- HERO ENTRANCE (staggered on load) ---------- */
+#hero .hero-text>*{opacity:0;animation:heroIn .95s cubic-bezier(.16,1,.3,1) both}
+#hero .hero-text>*:nth-child(1){animation-delay:.10s}
+#hero .hero-text>*:nth-child(2){animation-delay:.20s}
+#hero .hero-text>*:nth-child(3){animation-delay:.30s}
+#hero .hero-text>*:nth-child(4){animation-delay:.42s}
+#hero .hero-text>*:nth-child(5){animation-delay:.54s}
+#hero .hero-text>*:nth-child(6){animation-delay:.66s}
+#hero .hero-text>*:nth-child(7){animation-delay:.78s}
+#hero .hero-photo{opacity:0;animation:photoIn 1.4s cubic-bezier(.16,1,.3,1) .25s both}
+
+/* glowing catchphrase「やるか、やるか。」 */
+#hero .hero-text>div>p{animation:phraseGlow 3.2s ease-in-out infinite}
+
+/* ---------- ANIMATED GRADIENT TEXT ---------- */
+.hero-title span,#contact h2 span,#project h3{
+  background:linear-gradient(100deg,#ff4d8d,#e9bcd2,#ffffff,#ff4d8d);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent!important;
+  animation:gradText 8s ease infinite}
+
+/* ---------- HERO SPARKLES ---------- */
+.sparkles{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sparkles i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff4d8d;
+  box-shadow:0 0 10px 2px rgba(255,77,141,.85);opacity:0;animation:twinkle 4.5s ease-in-out infinite}
+.sparkles i:nth-child(1){left:22%;top:18%;animation-delay:.2s}
+.sparkles i:nth-child(2){left:40%;top:62%;animation-delay:1.1s}
+.sparkles i:nth-child(3){left:68%;top:24%;animation-delay:.6s;width:4px;height:4px}
+.sparkles i:nth-child(4){left:82%;top:72%;animation-delay:2.2s}
+.sparkles i:nth-child(5){left:54%;top:38%;animation-delay:1.7s;width:5px;height:5px}
+.sparkles i:nth-child(6){left:14%;top:78%;animation-delay:3s;width:4px;height:4px}
+.sparkles i:nth-child(7){left:90%;top:44%;animation-delay:2.6s}
+.sparkles i:nth-child(8){left:34%;top:12%;animation-delay:3.6s;width:4px;height:4px}
+
+/* ---------- SCROLLING MARQUEE BAND ---------- */
+.marquee{position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:24px 0;
+  border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(90deg,rgba(255,77,141,.05),rgba(255,77,141,.01))}
+.marquee-track{display:inline-flex;will-change:transform;animation:marquee 26s linear infinite}
+.marquee-rev .marquee-track{animation:marqueeRev 32s linear infinite}
+.marquee span{font-family:'Playfair Display',serif;font-style:italic;font-weight:800;
+  font-size:clamp(26px,5vw,60px);letter-spacing:.03em;color:transparent;
+  -webkit-text-stroke:1px rgba(255,77,141,.55);padding-right:6px}
+.marquee span:nth-child(2){-webkit-text-stroke:1px rgba(255,255,255,.18)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+
+/* ---------- SECTION HEADINGS: animated underline on the accent number ---------- */
+#main h2{position:relative}
+
+/* ---------- PILLS / TAGS: lively hover ---------- */
+#values span,#interests span,#mind span,#voices span{
+  transition:transform .35s cubic-bezier(.16,1,.3,1),background .35s ease,border-color .35s ease,box-shadow .35s ease,color .35s ease}
+#values span:hover,#interests span:hover,#voices span:hover{
+  transform:translateY(-4px) scale(1.05);border-color:rgba(255,77,141,.6)!important;
+  box-shadow:0 12px 28px rgba(255,77,141,.25)}
+#mind span:hover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 12px 28px rgba(255,77,141,.25)}
+
+/* ---------- CARDS: lift + spotlight (tilt added in JS) ---------- */
+#strengths div[data-reveal],#activities div[data-reveal],.sns-card{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,background .4s ease,border-color .4s ease}
+#strengths div[data-reveal]:hover,#activities div[data-reveal]:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 52px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,77,141,.45)}
+#strengths div[data-reveal]::after,#activities div[data-reveal]::after,.sns-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity .35s ease;
+  background:radial-gradient(200px circle at var(--mx,50%) var(--my,50%),rgba(255,77,141,.20),transparent 60%)}
+#strengths div[data-reveal]:hover::after,#activities div[data-reveal]:hover::after,.sns-card:hover::after{opacity:1}
+
+/* ---------- PROJECT STATS: constant glow ---------- */
+.stat{animation:numGlow 3s ease-in-out infinite}
+
+/* ---------- TIMELINE DOTS: pulse ---------- */
+#story span[style*="box-shadow:0 0 0 4px"]{animation:dotPulse 2.6s ease-in-out infinite}
+
+/* ---------- IMAGES: gentle hover zoom ---------- */
+#main .sec img{transition:transform .7s cubic-bezier(.16,1,.3,1),filter .7s ease}
+#main .sec img:hover{transform:scale(1.05);filter:saturate(1.1)}
+
+/* ---------- LINE BUTTON: pulse + shine + magnetic ---------- */
+.line-btn{position:relative;overflow:hidden;animation:btnPulse 2.8s ease-in-out infinite;
+  transition:transform .3s ease,box-shadow .3s ease}
+.line-btn::after{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+.line-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 20px 46px rgba(255,77,141,.55)!important}
+
+/* ---------- SNS CARDS hover (was style-hover) ---------- */
+.sns-card:hover{border-color:rgba(255,77,141,.5)!important;transform:translateY(-3px);
+  background:rgba(255,77,141,.06)!important;box-shadow:0 18px 38px rgba(0,0,0,.45)}
+
+/* ---------- NAV: make active + hover state actually win over inline styles ---------- */
+#nav a[data-nav][data-active="true"],#nav a[data-nav]:hover{color:#fff!important}
+#nav a[data-nav][data-active="true"] .nl-num,#nav a[data-nav]:hover .nl-num{color:#ff4d8d!important}
+#nav a[data-nav][data-active="true"] .nl-bar,#nav a[data-nav]:hover .nl-bar{transform:scaleX(1)!important;opacity:1!important}
+#nav a[data-nav]:hover{transform:translateX(3px)}
+#nav a[data-nav]{transition:color .4s ease,transform .3s ease}
+
+/* =====================================================================
+   KEYFRAMES
+   ===================================================================== */
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes photoIn{from{opacity:0;transform:scale(1.12) translateX(4%)}to{opacity:1;transform:none}}
+@keyframes phraseGlow{0%,100%{text-shadow:0 0 0 rgba(255,77,141,0)}50%{text-shadow:0 0 26px rgba(255,77,141,.45)}}
+@keyframes gradText{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes hueShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes numGlow{0%,100%{text-shadow:0 0 18px rgba(255,77,141,0)}50%{text-shadow:0 0 28px rgba(255,77,141,.5)}}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 4px rgba(255,77,141,.18)}50%{box-shadow:0 0 0 9px rgba(255,77,141,.06),0 0 16px rgba(255,77,141,.65)}}
+@keyframes btnPulse{0%,100%{box-shadow:0 16px 36px rgba(255,77,141,.3)}50%{box-shadow:0 18px 52px rgba(255,77,141,.6)}}
+@keyframes shine{0%{left:-130%}55%,100%{left:150%}}
+@keyframes floatA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,5vh) scale(1.12)}}
+@keyframes floatB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-7vw,-4vh) scale(1.15)}}
+@keyframes floatC{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5vw,-6vh) scale(1.1)}}
+
+/* =====================================================================
+   RESPONSIVE (from original) + animation tweaks
+   ===================================================================== */
+@media (max-width:900px){
+  #nav{position:fixed!important;left:0!important;top:0!important;width:100%!important;height:auto!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:14px 20px!important;background:rgba(11,6,13,.86)!important;backdrop-filter:blur(14px);border-right:none!important;border-bottom:1px solid rgba(255,255,255,.08)!important;z-index:50}
+  #nav .nav-list{flex-direction:row!important;gap:14px!important;overflow-x:auto;flex:1;margin:0 0 0 16px!important;-ms-overflow-style:none;scrollbar-width:none}
+  #nav .nav-list::-webkit-scrollbar{display:none}
+  #nav a[data-nav]{flex-direction:row!important;gap:6px!important;white-space:nowrap}
+  #nav a[data-nav] .nl-bar{display:none!important}
+  #nav .nav-foot{display:none!important}
+  #main{margin-left:0!important;padding-top:58px}
+  #hero{flex-direction:column!important;min-height:auto!important}
+  #hero .hero-text{width:100%!important;padding:40px 26px 30px!important;order:2}
+  #hero .hero-photo{position:relative!important;width:100%!important;height:62vh!important;order:1}
+  .sec{padding-left:26px!important;padding-right:26px!important}
+  .two-col{grid-template-columns:1fr!important}
+  .disp-xl{font-size:16vw!important}
+  #cursor-glow{display:none}
+  .marquee span{-webkit-text-stroke-width:.8px}
+}
+
+/* =====================================================================
+   REDUCED MOTION
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .marquee-track{animation:none!important}
+  #hero .hero-text>*,#hero .hero-photo{opacity:1!important;animation:none!important}
+  [data-reveal]{opacity:1!important;transform:none!important}
+}
